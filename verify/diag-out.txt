@@ -1,0 +1,84 @@
+--- small rate6
+{
+ "longTasks": [
+  {
+   "dur": 248,
+   "start": -17.2
+  }
+ ],
+ "phases": {
+  "clickAt": 0,
+  "domInsert": 44.7,
+  "firstRaf": 235.4,
+  "layout2rAF": 277.1
+ },
+ "rects": [
+  469,
+  266,
+  469,
+  266
+ ],
+ "event": {
+  "keyword": "东岸断面 R35",
+  "origin": "DP-R35",
+  "versions": [
+   {
+    "version": "V1",
+    "point": "东17",
+    "session": "OBS-R35-1"
+   },
+   {
+    "version": "V2",
+    "point": "东41",
+    "session": "OBS-R35-2"
+   }
+  ],
+  "computeMs": 20.9,
+  "paintMs": 230.7,
+  "ready": true,
+  "at": 1796925760322
+ },
+ "done": true
+}
+--- large rate6
+{
+ "longTasks": [
+  {
+   "dur": 341,
+   "start": -26.7
+  }
+ ],
+ "phases": {
+  "clickAt": 0,
+  "domInsert": 83.1,
+  "firstRaf": 315.5,
+  "layout2rAF": 347.2
+ },
+ "rects": [
+  469,
+  266,
+  469,
+  266
+ ],
+ "event": {
+  "keyword": "东岸断面 R35",
+  "origin": "DP-R35",
+  "versions": [
+   {
+    "version": "V1",
+    "point": "东17",
+    "session": "OBS-R35-1"
+   },
+   {
+    "version": "V2",
+    "point": "东41",
+    "session": "OBS-R35-2"
+   }
+  ],
+  "computeMs": 66.9,
+  "paintMs": 312.4,
+  "ready": true,
+  "at": 1796925763503
+ },
+ "done": true
+}

@@ -1,6 +1,9 @@
 import type { EntryRow } from './types'
+import { buildDatapackRows, buildQaRows } from './section-scenario'
 
 // 示例数据：首次打开时播种，之后浏览器里的改动优先，重置才会回到这份。
+// 数据交付默认 24 条（含东岸 R35 两版与西岸同名对照）；大档 4200 条由
+// buildSeedRows('large') / URL 参数 ?scale=large 播种，前 24 条保持不变。
 export const SEED_ROWS: Record<string, EntryRow[]> = {
   "cpoint": [
     {
@@ -658,86 +661,14 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "附注": "外业草图样例3"
     }
   ],
-  "qacheck": [
-    {
-      "id": 1,
-      "status": "草稿",
-      "pending": true,
-      "abnormal": false,
-      "检查项": "质量检查样例1",
-      "检查结论": "质量检查样例1",
-      "检查日期": "2026-09-01",
-      "登记编号": "QACH-0001",
-      "负责人": "质量检查样例1",
-      "生效版本": "质量检查样例1",
-      "附注": "质量检查样例1"
-    },
-    {
-      "id": 2,
-      "status": "待确认",
-      "pending": true,
-      "abnormal": true,
-      "检查项": "质量检查样例2",
-      "检查结论": "质量检查样例2",
-      "检查日期": "2026-09-02",
-      "登记编号": "QACH-0002",
-      "负责人": "质量检查样例2",
-      "生效版本": "质量检查样例2",
-      "附注": "质量检查样例2"
-    },
-    {
-      "id": 3,
-      "status": "已确认",
-      "pending": false,
-      "abnormal": false,
-      "检查项": "质量检查样例3",
-      "检查结论": "质量检查样例3",
-      "检查日期": "2026-09-03",
-      "登记编号": "QACH-0003",
-      "负责人": "质量检查样例3",
-      "生效版本": "质量检查样例3",
-      "附注": "质量检查样例3"
-    }
-  ],
-  "datapack": [
-    {
-      "id": 1,
-      "status": "草稿",
-      "pending": true,
-      "abnormal": false,
-      "交付内容": "数据交付样例1",
-      "接收单位": "数据交付样例1",
-      "交付日期": "2026-09-01",
-      "登记编号": "DATA-0001",
-      "负责人": "数据交付样例1",
-      "生效版本": "数据交付样例1",
-      "附注": "数据交付样例1"
-    },
-    {
-      "id": 2,
-      "status": "待确认",
-      "pending": true,
-      "abnormal": true,
-      "交付内容": "数据交付样例2",
-      "接收单位": "数据交付样例2",
-      "交付日期": "2026-09-02",
-      "登记编号": "DATA-0002",
-      "负责人": "数据交付样例2",
-      "生效版本": "数据交付样例2",
-      "附注": "数据交付样例2"
-    },
-    {
-      "id": 3,
-      "status": "已确认",
-      "pending": false,
-      "abnormal": false,
-      "交付内容": "数据交付样例3",
-      "接收单位": "数据交付样例3",
-      "交付日期": "2026-09-03",
-      "登记编号": "DATA-0003",
-      "负责人": "数据交付样例3",
-      "生效版本": "数据交付样例3",
-      "附注": "数据交付样例3"
-    }
-  ],
+  "qacheck": buildQaRows(),
+  "datapack": buildDatapackRows('small'),
+}
+
+/** 按台账规模构造整份播种数据：large 时数据交付为 4200 条，其余模块不变。 */
+export function buildSeedRows(scale: 'small' | 'large' = 'small'): Record<string, EntryRow[]> {
+  return {
+    ...SEED_ROWS,
+    datapack: buildDatapackRows(scale),
+  }
 }

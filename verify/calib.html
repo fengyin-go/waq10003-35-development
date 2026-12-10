@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>calib</title>
+<style>body{font-family:sans-serif;padding:20px}.card{width:469px;height:266px;border:1px solid #999;margin:10px 0;padding:14px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}</style></head>
+<body>
+<button id="go">查询</button>
+<div id="out"></div>
+<script>
+function arm(mode){
+  const btn=document.getElementById('go'), out=document.getElementById('out');
+  let t0=null;
+  btn.addEventListener('click',()=>{
+    t0=performance.now();
+    if(mode==='trivial'){
+      out.innerHTML='<div class="grid"><div class="card" id="c1">V1 东17 OBS-R35-1</div><div class="card" id="c2">V2 东41 OBS-R35-2</div></div>';
+    } else {
+      let html='<div class="grid">';
+      for(const v of ['V1','V2']){
+        html+=`<article class="card" id="c${v}"><header><b>版次 ${v}</b><span>已确认</span></header>
+        <dl><dt>点位</dt><dd>${v==='V1'?'东17':'东41'} M-R35-01</dd>
+        <dt>原始测次</dt><dd>${v==='V1'?'OBS-R35-1':'OBS-R35-2'} 2026-10 现场核验已完成</dd>
+        <dt>交付登记</dt><dd>DP-R35-${v} 2026-11-0${v==='V1'?2:5} 经办林砚</dd>
+        <dt>点位对照</dt><dd>MAP-R35-01 已签</dd></dl>
+        <details><summary>交付内容原文</summary><p>${'东岸断面 R35 交付原号 DP-R35 '.repeat(6)}</p></details></article>`;
+      }
+      html+='</div><div style="border:1px solid #bbb;padding:12px">已签点位对照 MAP-R35-01：东17 ＝ 东41 同一实体标记 M-R35-01，档案员沈知衡签署。</div>';
+      out.innerHTML=html;
+    }
+    let frames=0;
+    const loop=()=>{
+      const c1=document.getElementById('c1')||document.querySelector('.card');
+      const c2=document.getElementById('c2')||document.querySelectorAll('.card')[1];
+      if(c1&&c2){const r1=c1.getBoundingClientRect(),r2=c2.getBoundingClientRect();
+        if(r1.width>0&&r2.width>0){frames++;
+          if(window.__m&&window.__m.first==null) window.__m.first=+(performance.now()-t0).toFixed(2);
+          if(frames>=2&&window.__m.double==null){window.__m.double=+(performance.now()-t0).toFixed(2);window.__m.done=true;return;}
+        }}
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  },{capture:true});
+}
+window.__armCalib=arm;
+</script></body></html>
